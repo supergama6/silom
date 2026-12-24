@@ -11,6 +11,10 @@ const sourceDirectory = path.join(
   "source",
   "html",
 );
+const englishTranslations = JSON.parse(
+  await readFile(path.join(projectRoot, "public", "i18n", "i18n_en.json"), "utf8"),
+);
+const physicalOffice = englishTranslations["footer.item5-11"];
 
 const pages = [
   "cfds-vs-stock-trading.html",
@@ -131,6 +135,10 @@ function replaceCalendarWidget(html) {
 
 function makePageSafe(html, { calendar = false } = {}) {
   let localizedHtml = localizeAssets(html);
+  localizedHtml = localizedHtml.replace(
+    /(<p i18n="footer\.item5-11">\s*)[^\r\n<]+/,
+    (_match, opening) => `${opening}${physicalOffice}`,
+  );
 
   if (calendar) localizedHtml = replaceCalendarWidget(localizedHtml);
 
