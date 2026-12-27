@@ -133,8 +133,14 @@ function replaceCalendarWidget(html) {
   return html.replace(sourceWidget, calendarMarkup);
 }
 
+function removePhoneContact(html) {
+  const phoneContact = /\s*<div class="contact-items color-style-2">\s*<div class="icon">\s*<i class="fas fa-phone-alt"><\/i>\s*<\/div>\s*<div class="content">\s*<h4><a href="tel:\+852 30697747">\+852 30697747<\/a><\/h4>\s*<\/div>\s*<\/div>/i;
+  return html.replace(phoneContact, "");
+}
+
 function makePageSafe(html, { calendar = false } = {}) {
   let localizedHtml = localizeAssets(html);
+  localizedHtml = removePhoneContact(localizedHtml);
   localizedHtml = localizedHtml.replace(
     /(<p i18n="footer\.item5-11">\s*)[^\r\n<]+/,
     (_match, opening) => `${opening}${physicalOffice}`,
